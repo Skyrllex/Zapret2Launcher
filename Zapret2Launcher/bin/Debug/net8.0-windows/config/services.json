@@ -1,0 +1,972 @@
+{
+  "zapretDir": "C:\\Users\\loves\\source\\repos\\Zapret2Launcher\\Zapret2Launcher\\bin\\Debug\\net8.0-windows\\zapret2",
+  "winwsExe": "winws2.exe",
+  "luaLib": "lua\\zapret-lib.lua",
+  "luaAntidpi": "lua\\zapret-antidpi.lua",
+  "globalLuaInit": [
+    "fake_default_tls = tls_mod(fake_default_tls,'rnd,rndsni')"
+  ],
+  "blobs": {
+    "quic_google": "files\\fake\\quic_initial_www_google_com.bin",
+    "quic_facebook": "files\\fake\\quic_initial_facebook_com.bin",
+    "quic_vk": "files\\fake\\quic_initial_vk_com.bin",
+    "quic_rutracker": "files\\fake\\quic_initial_rutracker_org.bin",
+    "tls_google": "files\\fake\\tls_clienthello_www_google_com.bin",
+    "tls_iana": "files\\fake\\tls_clienthello_iana_org.bin",
+    "tls_vk": "files\\fake\\tls_clienthello_vk_com.bin",
+    "tls_sberbank": "files\\fake\\tls_clienthello_sberbank_ru.bin",
+    "tls_gosuslugi": "files\\fake\\tls_clienthello_gosuslugi_ru.bin",
+    "tls_rutracker": "files\\fake\\tls_clienthello_rutracker_org_kyber.bin",
+    "stun": "files\\fake\\stun.bin",
+    "discord_ip_without_port": "files\\fake\\discord-ip-discovery-without-port.bin",
+    "wireguard_init": "files\\fake\\wireguard_initiation.bin",
+    "http_iana": "files\\fake\\http_iana_org.bin"
+  },
+  "wfTcpOut": [
+    "80",
+    "443",
+    "5222",
+    "5223"
+  ],
+  "wfUdpOut": [
+    "443",
+    "50000-50099"
+  ],
+  "strategies": {
+    "tls-fake-md5-split": {
+      "name": "tls-fake-md5-split",
+      "profiles": [
+        {
+          "filter": "--filter-tcp=443 --filter-l7=tls",
+          "hostlist": true,
+          "body": [
+            "--out-range=-d10",
+            "--payload=tls_client_hello",
+            "--lua-desync=fake:blob=fake_default_tls:tcp_md5:repeats=6",
+            "--lua-desync=multisplit:pos=1"
+          ]
+        }
+      ]
+    },
+    "tls-fake-md5-disorder": {
+      "name": "tls-fake-md5-disorder",
+      "profiles": [
+        {
+          "filter": "--filter-tcp=443 --filter-l7=tls",
+          "hostlist": true,
+          "body": [
+            "--out-range=-d10",
+            "--payload=tls_client_hello",
+            "--lua-desync=fake:blob=fake_default_tls:tcp_md5:tcp_seq=-10000:repeats=6",
+            "--lua-desync=multidisorder:pos=midsld"
+          ]
+        }
+      ]
+    },
+    "tls-fakedsplit": {
+      "name": "tls-fakedsplit",
+      "profiles": [
+        {
+          "filter": "--filter-tcp=443 --filter-l7=tls",
+          "hostlist": true,
+          "body": [
+            "--out-range=-d10",
+            "--payload=tls_client_hello",
+            "--lua-desync=fakedsplit:pos=1:ip_autottl=-2,3-20:ip6_autottl=-2,3-20"
+          ]
+        }
+      ]
+    },
+    "tls-split2": {
+      "name": "tls-split2",
+      "profiles": [
+        {
+          "filter": "--filter-tcp=443 --filter-l7=tls",
+          "hostlist": true,
+          "body": [
+            "--out-range=-d10",
+            "--payload=tls_client_hello",
+            "--lua-desync=multisplit:pos=1"
+          ]
+        }
+      ]
+    },
+    "tls-disorder-midsld": {
+      "name": "tls-disorder-midsld",
+      "profiles": [
+        {
+          "filter": "--filter-tcp=443 --filter-l7=tls",
+          "hostlist": true,
+          "body": [
+            "--out-range=-d10",
+            "--payload=tls_client_hello",
+            "--lua-desync=multidisorder:pos=midsld"
+          ]
+        }
+      ]
+    },
+    "tls-fake-badseq-split": {
+      "name": "tls-fake-badseq-split",
+      "profiles": [
+        {
+          "filter": "--filter-tcp=443 --filter-l7=tls",
+          "hostlist": true,
+          "body": [
+            "--out-range=-d10",
+            "--payload=tls_client_hello",
+            "--lua-desync=fake:blob=fake_default_tls:tcp_seq=-66000:repeats=6",
+            "--lua-desync=multisplit:pos=1"
+          ]
+        }
+      ]
+    },
+    "tls-fake-altorder": {
+      "name": "tls-fake-altorder",
+      "profiles": [
+        {
+          "filter": "--filter-tcp=443 --filter-l7=tls",
+          "hostlist": true,
+          "body": [
+            "--out-range=-d10",
+            "--payload=tls_client_hello",
+            "--lua-desync=fake:blob=fake_default_tls:tcp_md5:repeats=6:tls_mod=rnd,rndsni,dupsid,altorder=1",
+            "--lua-desync=multisplit:pos=1"
+          ]
+        }
+      ]
+    },
+    "tls-fake-padencap": {
+      "name": "tls-fake-padencap",
+      "profiles": [
+        {
+          "filter": "--filter-tcp=443 --filter-l7=tls",
+          "hostlist": true,
+          "body": [
+            "--out-range=-d10",
+            "--payload=tls_client_hello",
+            "--lua-desync=fake:blob=fake_default_tls:tcp_md5:repeats=6:tls_mod=rnd,rndsni,dupsid,padencap",
+            "--lua-desync=multisplit:pos=1"
+          ]
+        }
+      ]
+    },
+    "tls-fake-seqovl": {
+      "name": "tls-fake-seqovl",
+      "profiles": [
+        {
+          "filter": "--filter-tcp=443 --filter-l7=tls",
+          "hostlist": true,
+          "body": [
+            "--out-range=-d10",
+            "--payload=tls_client_hello",
+            "--lua-desync=fake:blob=fake_default_tls:tcp_md5:repeats=6",
+            "--lua-desync=multisplit:pos=1:seqovl=5"
+          ]
+        }
+      ]
+    },
+    "tls-wssize-split": {
+      "name": "tls-wssize-split",
+      "profiles": [
+        {
+          "filter": "--filter-tcp=443 --filter-l7=tls",
+          "hostlist": true,
+          "body": [
+            "--out-range=-d10",
+            "--payload=tls_client_hello",
+            "--lua-desync=wssize:wsize=1:scale=6",
+            "--lua-desync=multisplit:pos=midsld"
+          ]
+        }
+      ]
+    },
+    "tls-hostfakesplit": {
+      "name": "tls-hostfakesplit",
+      "profiles": [
+        {
+          "filter": "--filter-tcp=443 --filter-l7=tls",
+          "hostlist": true,
+          "body": [
+            "--out-range=-d10",
+            "--payload=tls_client_hello",
+            "--lua-desync=hostfakesplit:pos=host+1:ip_autottl=-2,3-20"
+          ]
+        }
+      ]
+    },
+    "tls-syndata-split": {
+      "name": "tls-syndata-split",
+      "profiles": [
+        {
+          "filter": "--filter-tcp=443 --filter-l7=tls",
+          "hostlist": true,
+          "body": [
+            "--out-range=-d10",
+            "--payload=tls_client_hello",
+            "--lua-desync=syndata",
+            "--lua-desync=multisplit:pos=1"
+          ]
+        }
+      ]
+    },
+    "tls-fake-sni-google": {
+      "name": "tls-fake-sni-google",
+      "profiles": [
+        {
+          "filter": "--filter-tcp=443 --filter-l7=tls",
+          "hostlist": true,
+          "body": [
+            "--out-range=-d10",
+            "--payload=tls_client_hello",
+            "--lua-desync=fake:blob=fake_default_tls:tcp_md5:repeats=11:tls_mod=rnd,dupsid,sni=www.google.com",
+            "--lua-desync=multidisorder:pos=1,midsld"
+          ]
+        }
+      ]
+    },
+    "tls-fake-sni-iana": {
+      "name": "tls-fake-sni-iana",
+      "profiles": [
+        {
+          "filter": "--filter-tcp=443 --filter-l7=tls",
+          "hostlist": true,
+          "body": [
+            "--out-range=-d10",
+            "--payload=tls_client_hello",
+            "--lua-desync=fake:blob=fake_default_tls:tcp_md5:repeats=6:tls_mod=rnd,dupsid,sni=iana.org",
+            "--lua-desync=multisplit:pos=1"
+          ]
+        }
+      ]
+    },
+    "tls-fake-sni-sberbank": {
+      "name": "tls-fake-sni-sberbank",
+      "profiles": [
+        {
+          "filter": "--filter-tcp=443 --filter-l7=tls",
+          "hostlist": true,
+          "body": [
+            "--out-range=-d10",
+            "--payload=tls_client_hello",
+            "--lua-desync=fake:blob=fake_default_tls:tcp_md5:repeats=6:tls_mod=rnd,dupsid,sni=sberbank.ru",
+            "--lua-desync=multisplit:pos=1"
+          ]
+        }
+      ]
+    },
+    "tls-fake-sni-vk": {
+      "name": "tls-fake-sni-vk",
+      "profiles": [
+        {
+          "filter": "--filter-tcp=443 --filter-l7=tls",
+          "hostlist": true,
+          "body": [
+            "--out-range=-d10",
+            "--payload=tls_client_hello",
+            "--lua-desync=fake:blob=fake_default_tls:tcp_md5:repeats=6:tls_mod=rnd,dupsid,sni=vk.com",
+            "--lua-desync=multisplit:pos=1"
+          ]
+        }
+      ]
+    },
+    "tls-fake-sni-rutracker": {
+      "name": "tls-fake-sni-rutracker",
+      "profiles": [
+        {
+          "filter": "--filter-tcp=443 --filter-l7=tls",
+          "hostlist": true,
+          "body": [
+            "--out-range=-d10",
+            "--payload=tls_client_hello",
+            "--lua-desync=fake:blob=fake_default_tls:tcp_md5:repeats=6:tls_mod=rnd,dupsid,sni=rutracker.org",
+            "--lua-desync=multisplit:pos=1"
+          ]
+        }
+      ]
+    },
+    "quic-google": {
+      "name": "quic-google",
+      "profiles": [
+        {
+          "filter": "--filter-udp=443 --filter-l7=quic",
+          "hostlist": true,
+          "body": [
+            "--payload=quic_initial",
+            "--lua-desync=fake:blob=fake_default_quic:repeats=11"
+          ]
+        }
+      ]
+    },
+    "quic-default": {
+      "name": "quic-default",
+      "profiles": [
+        {
+          "filter": "--filter-udp=443 --filter-l7=quic",
+          "hostlist": false,
+          "body": [
+            "--payload=quic_initial",
+            "--lua-desync=fake:blob=fake_default_quic:repeats=11"
+          ]
+        }
+      ]
+    },
+    "quic-fake-split": {
+      "name": "quic-fake-split",
+      "profiles": [
+        {
+          "filter": "--filter-udp=443 --filter-l7=quic",
+          "hostlist": false,
+          "body": [
+            "--payload=quic_initial",
+            "--lua-desync=fake:blob=fake_default_quic:repeats=6",
+            "--lua-desync=multisplit:pos=1"
+          ]
+        }
+      ]
+    },
+    "tg-fake-split": {
+      "name": "tg-fake-split",
+      "profiles": [
+        {
+          "filter": "--filter-tcp=443,5222,5223",
+          "hostlist": true,
+          "body": [
+            "--out-range=-d10",
+            "--lua-desync=fake:blob=fake_default_tls:repeats=6",
+            "--lua-desync=multisplit:pos=1"
+          ]
+        }
+      ]
+    },
+    "tg-fake-disorder": {
+      "name": "tg-fake-disorder",
+      "profiles": [
+        {
+          "filter": "--filter-tcp=443,5222,5223",
+          "hostlist": true,
+          "body": [
+            "--out-range=-d10",
+            "--lua-desync=fake:blob=fake_default_tls:tcp_md5:repeats=6",
+            "--lua-desync=multidisorder:pos=midsld"
+          ]
+        }
+      ]
+    },
+    "tg-fakedsplit": {
+      "name": "tg-fakedsplit",
+      "profiles": [
+        {
+          "filter": "--filter-tcp=443,5222,5223",
+          "hostlist": true,
+          "body": [
+            "--out-range=-d10",
+            "--lua-desync=fakedsplit:pos=1:ip_autottl=-2,3-20"
+          ]
+        }
+      ]
+    },
+    "tg-split2": {
+      "name": "tg-split2",
+      "profiles": [
+        {
+          "filter": "--filter-tcp=443,5222,5223",
+          "hostlist": true,
+          "body": [
+            "--out-range=-d10",
+            "--lua-desync=multisplit:pos=1"
+          ]
+        }
+      ]
+    },
+    "tg-fake-badseq": {
+      "name": "tg-fake-badseq",
+      "profiles": [
+        {
+          "filter": "--filter-tcp=443,5222,5223",
+          "hostlist": true,
+          "body": [
+            "--out-range=-d10",
+            "--lua-desync=fake:blob=fake_default_tls:tcp_seq=-66000:repeats=6",
+            "--lua-desync=multisplit:pos=1"
+          ]
+        }
+      ]
+    },
+    "discord-voice": {
+      "name": "discord-voice",
+      "profiles": [
+        {
+          "filter": "--filter-l7=discord,stun",
+          "hostlist": false,
+          "body": [
+            "--payload=discord_ip_discovery,stun",
+            "--lua-desync=fake:blob=discord_ip_without_port:repeats=2"
+          ]
+        }
+      ]
+    },
+    "discord-voice-zero": {
+      "name": "discord-voice-zero",
+      "profiles": [
+        {
+          "filter": "--filter-l7=discord,stun",
+          "hostlist": false,
+          "body": [
+            "--payload=discord_ip_discovery,stun",
+            "--lua-desync=fake:blob=0x00000000000000000000000000000000:repeats=2"
+          ]
+        }
+      ]
+    },
+    "http-fake-split": {
+      "name": "http-fake-split",
+      "profiles": [
+        {
+          "filter": "--filter-tcp=80 --filter-l7=http",
+          "hostlist": true,
+          "body": [
+            "--out-range=-d10",
+            "--payload=http_req",
+            "--lua-desync=fake:blob=fake_default_http:tcp_md5",
+            "--lua-desync=multisplit:pos=1"
+          ]
+        }
+      ]
+    }
+  },
+  "services": {
+    "youtube": {
+      "domains": [
+        "youtube.com",
+        "youtu.be",
+        "googlevideo.com",
+        "ytimg.com",
+        "ggpht.com",
+        "googleusercontent.com",
+        "youtube-nocookie.com"
+      ],
+      "pingHosts": [
+        "youtube.com",
+        "googlevideo.com"
+      ],
+      "checkUrls": [
+        "https://www.youtube.com/",
+        "https://i.ytimg.com/"
+      ],
+      "wfRawParts": [],
+      "extraTcpOut": [],
+      "strategies": [
+        "tls-fake-sni-google",
+        "tls-fake-md5-disorder",
+        "tls-fake-md5-split",
+        "tls-fakedsplit",
+        "tls-fake-seqovl",
+        "tls-wssize-split",
+        "tls-hostfakesplit",
+        "tls-syndata-split",
+        "quic-google",
+        "quic-default"
+      ]
+    },
+    "discord": {
+      "domains": [
+        "discord.com",
+        "discord.gg",
+        "discordapp.com",
+        "discordapp.net",
+        "discord.media",
+        "gateway.discord.gg",
+        "cdn.discordapp.com"
+      ],
+      "pingHosts": [
+        "discord.com",
+        "gateway.discord.gg"
+      ],
+      "checkUrls": [
+        "https://discord.com/"
+      ],
+      "wfRawParts": [
+        "windivert.filter\\windivert_part.discord_media.txt",
+        "windivert.filter\\windivert_part.stun.txt"
+      ],
+      "extraTcpOut": [],
+      "strategies": [
+        "tls-fake-md5-disorder",
+        "tls-fake-md5-split",
+        "tls-fakedsplit",
+        "tls-disorder-midsld",
+        "tls-fake-badseq-split",
+        "tls-wssize-split",
+        "tls-hostfakesplit",
+        "tls-syndata-split",
+        "discord-voice",
+        "discord-voice-zero"
+      ]
+    },
+    "telegram": {
+      "domains": [
+        "telegram.org",
+        "t.me",
+        "telegram.me",
+        "tdesktop.com",
+        "telegram-cdn.org",
+        "web.telegram.org"
+      ],
+      "pingHosts": [
+        "telegram.org",
+        "t.me"
+      ],
+      "checkUrls": [
+        "https://web.telegram.org/",
+        "https://t.me/"
+      ],
+      "wfRawParts": [],
+      "extraTcpOut": [
+        "5222",
+        "5223"
+      ],
+      "strategies": [
+        "tg-fake-split",
+        "tg-fake-disorder",
+        "tg-fakedsplit",
+        "tg-split2",
+        "tg-fake-badseq",
+        "tls-fake-md5-disorder",
+        "tls-fake-md5-split"
+      ]
+    },
+    "x": {
+      "domains": [
+        "x.com",
+        "twitter.com",
+        "twimg.com",
+        "t.co",
+        "abs.twimg.com"
+      ],
+      "pingHosts": [
+        "x.com",
+        "abs.twimg.com"
+      ],
+      "checkUrls": [
+        "https://x.com/"
+      ],
+      "wfRawParts": [],
+      "extraTcpOut": [],
+      "strategies": [
+        "tls-fake-md5-split",
+        "tls-fake-md5-disorder",
+        "tls-fakedsplit",
+        "tls-disorder-midsld",
+        "tls-fake-altorder",
+        "tls-fake-padencap",
+        "tls-wssize-split",
+        "tls-hostfakesplit",
+        "tls-syndata-split",
+        "tls-split2"
+      ]
+    },
+    "instagram": {
+      "domains": [
+        "instagram.com",
+        "cdninstagram.com",
+        "fbcdn.net"
+      ],
+      "pingHosts": [
+        "instagram.com",
+        "cdninstagram.com"
+      ],
+      "checkUrls": [
+        "https://www.instagram.com/"
+      ],
+      "wfRawParts": [],
+      "extraTcpOut": [],
+      "strategies": [
+        "tls-fake-md5-split",
+        "tls-fake-md5-disorder",
+        "tls-fakedsplit",
+        "tls-fake-altorder",
+        "tls-fake-sni-iana",
+        "tls-wssize-split",
+        "tls-hostfakesplit",
+        "tls-split2"
+      ]
+    },
+    "facebook": {
+      "domains": [
+        "facebook.com",
+        "fbcdn.net",
+        "fb.com",
+        "messenger.com"
+      ],
+      "pingHosts": [
+        "facebook.com",
+        "fbcdn.net"
+      ],
+      "checkUrls": [
+        "https://www.facebook.com/"
+      ],
+      "wfRawParts": [],
+      "extraTcpOut": [],
+      "strategies": [
+        "tls-fake-md5-disorder",
+        "tls-fake-md5-split",
+        "tls-fake-sni-iana",
+        "tls-fakedsplit",
+        "tls-disorder-midsld",
+        "tls-wssize-split",
+        "tls-hostfakesplit"
+      ]
+    },
+    "github": {
+      "domains": [
+        "github.com",
+        "githubusercontent.com",
+        "githubassets.com",
+        "objects.githubusercontent.com",
+        "raw.githubusercontent.com"
+      ],
+      "pingHosts": [
+        "github.com",
+        "raw.githubusercontent.com"
+      ],
+      "checkUrls": [
+        "https://github.com/"
+      ],
+      "wfRawParts": [],
+      "extraTcpOut": [],
+      "strategies": [
+        "tls-fake-md5-split",
+        "tls-fake-md5-disorder",
+        "tls-fakedsplit",
+        "tls-disorder-midsld",
+        "tls-fake-badseq-split",
+        "tls-split2"
+      ]
+    },
+    "rutracker": {
+      "domains": [
+        "rutracker.org",
+        "rutracker.net",
+        "rutracker.cc"
+      ],
+      "pingHosts": [
+        "rutracker.org"
+      ],
+      "checkUrls": [
+        "https://rutracker.org/"
+      ],
+      "wfRawParts": [],
+      "extraTcpOut": [],
+      "strategies": [
+        "tls-fake-sni-rutracker",
+        "tls-fake-md5-disorder",
+        "tls-fake-md5-split",
+        "tls-fakedsplit",
+        "tls-split2",
+        "tls-wssize-split"
+      ]
+    },
+    "whatsapp": {
+      "domains": [
+        "whatsapp.com",
+        "whatsapp.net",
+        "wa.me"
+      ],
+      "pingHosts": [
+        "whatsapp.com",
+        "whatsapp.net"
+      ],
+      "checkUrls": [
+        "https://www.whatsapp.com/"
+      ],
+      "wfRawParts": [],
+      "extraTcpOut": [],
+      "strategies": [
+        "tls-fake-md5-split",
+        "tls-fake-md5-disorder",
+        "tls-fakedsplit",
+        "tls-split2",
+        "tls-disorder-midsld"
+      ]
+    },
+    "twitch": {
+      "domains": [
+        "twitch.tv",
+        "ttvnw.net",
+        "jtvnw.net"
+      ],
+      "pingHosts": [
+        "twitch.tv"
+      ],
+      "checkUrls": [
+        "https://www.twitch.tv/"
+      ],
+      "wfRawParts": [],
+      "extraTcpOut": [],
+      "strategies": [
+        "tls-fake-md5-split",
+        "tls-fake-md5-disorder",
+        "tls-fakedsplit",
+        "tls-split2"
+      ]
+    },
+    "spotify": {
+      "domains": [
+        "spotify.com",
+        "scdn.co",
+        "spotifycdn.com"
+      ],
+      "pingHosts": [
+        "spotify.com"
+      ],
+      "checkUrls": [
+        "https://www.spotify.com/"
+      ],
+      "wfRawParts": [],
+      "extraTcpOut": [],
+      "strategies": [
+        "tls-fake-md5-split",
+        "tls-fake-md5-disorder",
+        "tls-fakedsplit"
+      ]
+    },
+    "reddit": {
+      "domains": [
+        "reddit.com",
+        "redd.it",
+        "redditmedia.com",
+        "redditstatic.com"
+      ],
+      "pingHosts": [
+        "reddit.com"
+      ],
+      "checkUrls": [
+        "https://www.reddit.com/"
+      ],
+      "wfRawParts": [],
+      "extraTcpOut": [],
+      "strategies": [
+        "tls-fake-md5-split",
+        "tls-fake-md5-disorder",
+        "tls-fakedsplit",
+        "tls-split2"
+      ]
+    },
+    "steam": {
+      "domains": [
+        "steampowered.com",
+        "steamcommunity.com",
+        "steamstatic.com"
+      ],
+      "pingHosts": [
+        "steampowered.com",
+        "steamcommunity.com"
+      ],
+      "checkUrls": [
+        "https://store.steampowered.com/",
+        "https://steamcommunity.com/"
+      ],
+      "wfRawParts": [],
+      "extraTcpOut": [],
+      "strategies": [
+        "tls-fake-md5-split",
+        "tls-fake-md5-disorder",
+        "tls-fakedsplit"
+      ]
+    },
+    "proton": {
+      "domains": [
+        "proton.me",
+        "protonmail.com",
+        "protonvpn.com",
+        "protonmail.ch"
+      ],
+      "pingHosts": [
+        "proton.me",
+        "protonmail.com"
+      ],
+      "checkUrls": [
+        "https://proton.me/",
+        "https://mail.proton.me/"
+      ],
+      "wfRawParts": [],
+      "extraTcpOut": [],
+      "strategies": [
+        "tls-fake-md5-disorder",
+        "tls-fake-md5-split",
+        "tls-fakedsplit",
+        "tls-fake-altorder",
+        "tls-fake-padencap"
+      ]
+    },
+    "soundcloud": {
+      "domains": [
+        "soundcloud.com",
+        "sndcdn.com"
+      ],
+      "pingHosts": [
+        "soundcloud.com"
+      ],
+      "checkUrls": [
+        "https://soundcloud.com/"
+      ],
+      "wfRawParts": [],
+      "extraTcpOut": [],
+      "strategies": [
+        "tls-fake-md5-split",
+        "tls-fake-md5-disorder",
+        "tls-fakedsplit"
+      ]
+    },
+    "medium": {
+      "domains": [
+        "medium.com",
+        "mediumcdn.com"
+      ],
+      "pingHosts": [
+        "medium.com"
+      ],
+      "checkUrls": [
+        "https://medium.com/"
+      ],
+      "wfRawParts": [],
+      "extraTcpOut": [],
+      "strategies": [
+        "tls-fake-md5-split",
+        "tls-fake-md5-disorder",
+        "tls-fakedsplit"
+      ]
+    },
+    "patreon": {
+      "domains": [
+        "patreon.com",
+        "patreonusercontent.com"
+      ],
+      "pingHosts": [
+        "patreon.com"
+      ],
+      "checkUrls": [
+        "https://www.patreon.com/"
+      ],
+      "wfRawParts": [],
+      "extraTcpOut": [],
+      "strategies": [
+        "tls-fake-md5-split",
+        "tls-fake-md5-disorder",
+        "tls-fakedsplit"
+      ]
+    },
+    "dropbox": {
+      "domains": [
+        "dropbox.com",
+        "dropboxusercontent.com"
+      ],
+      "pingHosts": [
+        "dropbox.com"
+      ],
+      "checkUrls": [
+        "https://www.dropbox.com/"
+      ],
+      "wfRawParts": [],
+      "extraTcpOut": [],
+      "strategies": [
+        "tls-fake-md5-split",
+        "tls-fake-md5-disorder",
+        "tls-fakedsplit"
+      ]
+    },
+    "cloudflare": {
+      "domains": [
+        "cloudflare.com",
+        "cloudflare-dns.com",
+        "1.1.1.1"
+      ],
+      "pingHosts": [
+        "cloudflare.com",
+        "1.1.1.1"
+      ],
+      "checkUrls": [
+        "https://www.cloudflare.com/"
+      ],
+      "wfRawParts": [],
+      "extraTcpOut": [],
+      "strategies": [
+        "tls-fake-md5-split",
+        "tls-fake-md5-disorder",
+        "tls-fakedsplit"
+      ]
+    },
+    "wikipedia": {
+      "domains": [
+        "wikipedia.org",
+        "wikimedia.org",
+        "wiktionary.org"
+      ],
+      "pingHosts": [
+        "wikipedia.org"
+      ],
+      "checkUrls": [
+        "https://www.wikipedia.org/"
+      ],
+      "wfRawParts": [],
+      "extraTcpOut": [],
+      "strategies": [
+        "tls-fake-md5-split",
+        "tls-fake-md5-disorder",
+        "tls-fakedsplit"
+      ]
+    },
+    "browser": {
+      "domains": [],
+      "pingHosts": [
+        "example.com"
+      ],
+      "checkUrls": [
+        "https://example.com/"
+      ],
+      "wfRawParts": [],
+      "extraTcpOut": [],
+      "strategies": [
+        "tls-fake-md5-disorder",
+        "tls-fake-md5-split",
+        "tls-fakedsplit",
+        "tls-fake-sni-iana",
+        "tls-disorder-midsld",
+        "tls-fake-altorder",
+        "tls-fake-padencap",
+        "tls-fake-seqovl",
+        "tls-wssize-split",
+        "tls-hostfakesplit",
+        "tls-syndata-split",
+        "tls-split2",
+        "quic-default",
+        "quic-fake-split"
+      ]
+    }
+  },
+  "selected": {
+    "youtube": "tls-fake-sni-google",
+    "discord": "tls-fake-md5-disorder",
+    "x": "tls-fake-md5-split",
+    "github": "tls-fake-md5-split",
+    "rutracker": "tls-fake-sni-rutracker",
+    "twitch": "tls-fake-md5-split",
+    "spotify": "tls-fake-md5-split",
+    "reddit": "tls-fake-md5-split",
+    "steam": "tls-fake-md5-split",
+    "soundcloud": "tls-fake-md5-split",
+    "medium": "tls-fake-md5-split",
+    "patreon": "tls-fake-md5-split",
+    "cloudflare": "tls-fake-md5-split",
+    "browser": "tls-fake-md5-disorder"
+  },
+  "selectedServices": [
+    "youtube",
+    "discord",
+    "telegram",
+    "instagram",
+    "rutracker",
+    "reddit",
+    "browser"
+  ]
+}
