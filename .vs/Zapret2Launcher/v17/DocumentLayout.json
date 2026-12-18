@@ -87,15 +87,14 @@
             {
               "$type": "Document",
               "DocumentIndex": 4,
-              "Title": "Zapret2Launcher",
+              "Title": "Zapret2Launcher.csproj",
               "DocumentMoniker": "C:\\Users\\loves\\source\\repos\\Zapret2Launcher\\Zapret2Launcher\\Zapret2Launcher.csproj",
               "RelativeDocumentMoniker": "Zapret2Launcher\\Zapret2Launcher.csproj",
               "ToolTip": "C:\\Users\\loves\\source\\repos\\Zapret2Launcher\\Zapret2Launcher\\Zapret2Launcher.csproj",
               "RelativeToolTip": "Zapret2Launcher\\Zapret2Launcher.csproj",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAKAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
-              "WhenOpened": "2026-12-18T02:24:43.12Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-18T02:24:43.12Z"
             },
             {
               "$type": "Document",
@@ -107,8 +106,7 @@
               "RelativeToolTip": "Zapret2Launcher\\ViewModels\\MainVm.cs",
               "ViewState": "AgIAALIBAAAAAAAAAAAEwBMAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-17T19:31:21.167Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-17T19:31:21.167Z"
             },
             {
               "$type": "Document",
@@ -120,8 +118,7 @@
               "RelativeToolTip": "Zapret2Launcher\\ViewModels\\ServiceVm.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAC0AAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-17T19:30:54.246Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-17T19:30:54.246Z"
             },
             {
               "$type": "Document",
@@ -133,8 +130,7 @@
               "RelativeToolTip": "Zapret2Launcher\\Services\\ZapretLocator.cs",
               "ViewState": "AgIAAFQAAAAAAAAAAAAAAGYAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-17T19:46:47.83Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-17T19:46:47.83Z"
             },
             {
               "$type": "Document",
@@ -144,7 +140,7 @@
               "RelativeDocumentMoniker": "Zapret2Launcher\\App.xaml.cs",
               "ToolTip": "C:\\Users\\loves\\source\\repos\\Zapret2Launcher\\Zapret2Launcher\\App.xaml.cs",
               "RelativeToolTip": "Zapret2Launcher\\App.xaml.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAABLAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-17T19:24:44.243Z",
               "EditorCaption": ""
@@ -159,8 +155,7 @@
               "RelativeToolTip": "Zapret2Launcher\\AssemblyInfo.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-18T01:44:30.546Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-18T01:44:30.546Z"
             },
             {
               "$type": "Document",
@@ -172,8 +167,7 @@
               "RelativeToolTip": "Zapret2Launcher\\Converters.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-17T19:25:15.168Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-17T19:25:15.168Z"
             },
             {
               "$type": "Document",
@@ -185,8 +179,7 @@
               "RelativeToolTip": "Zapret2Launcher\\MainWindow.xaml.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-17T19:22:44.821Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-17T19:22:44.821Z"
             },
             {
               "$type": "Document",
@@ -197,8 +190,7 @@
               "ToolTip": "C:\\Users\\loves\\source\\repos\\Zapret2Launcher\\Zapret2Launcher\\MainWindow.xaml",
               "RelativeToolTip": "Zapret2Launcher\\MainWindow.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-12-17T19:22:46.622Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-17T19:22:46.622Z"
             },
             {
               "$type": "Document",
@@ -210,8 +202,7 @@
               "RelativeToolTip": "Zapret2Launcher\\Services\\RepoUpdater.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAqAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-17T19:29:22.201Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-17T19:29:22.201Z"
             },
             {
               "$type": "Document",
@@ -223,8 +214,7 @@
               "RelativeToolTip": "Zapret2Launcher\\Services\\WinwsRunner.cs",
               "ViewState": "AgIAAGMAAAAAAAAAAAAAwEUAAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-17T19:28:06.198Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-17T19:28:06.198Z"
             },
             {
               "$type": "Document",
@@ -236,8 +226,7 @@
               "RelativeToolTip": "Zapret2Launcher\\Services\\Log.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAC8AAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-17T19:26:38.571Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-17T19:26:38.571Z"
             },
             {
               "$type": "Document",
@@ -249,8 +238,7 @@
               "RelativeToolTip": "Zapret2Launcher\\Services\\Catalog.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-17T19:27:09.364Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-17T19:27:09.364Z"
             },
             {
               "$type": "Document",
@@ -262,8 +250,7 @@
               "RelativeToolTip": "Zapret2Launcher\\Services\\WinwsBuilder.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAACgAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-17T19:27:42.224Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-17T19:27:42.224Z"
             },
             {
               "$type": "Document",
@@ -275,8 +262,7 @@
               "RelativeToolTip": "Zapret2Launcher\\Services\\StrategyRotator.cs",
               "ViewState": "AgIAAEwAAAAAAAAAAAAwwCkAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-17T21:17:24.737Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-17T21:17:24.737Z"
             },
             {
               "$type": "Document",
@@ -288,8 +274,7 @@
               "RelativeToolTip": "Zapret2Launcher\\Services\\ConnectivityTester.cs",
               "ViewState": "AgIAAEMAAAAAAAAAAAAzwFEAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-17T19:28:54.172Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-17T19:28:54.172Z"
             },
             {
               "$type": "Document",
@@ -300,8 +285,7 @@
               "ToolTip": "C:\\Users\\loves\\source\\repos\\Zapret2Launcher\\Zapret2Launcher\\App.xaml",
               "RelativeToolTip": "Zapret2Launcher\\App.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-12-17T19:24:02.433Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-17T19:24:02.433Z"
             },
             {
               "$type": "Document",

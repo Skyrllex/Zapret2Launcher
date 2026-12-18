@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("zapret2launcher")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8cfcaf90ed354651518543b4668b527216c9f0d5")]
 [assembly: System.Reflection.AssemblyProductAttribute("zapret2launcher")]
 [assembly: System.Reflection.AssemblyTitleAttribute("zapret2launcher")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

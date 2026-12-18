@@ -1,6 +1,7 @@
 # ---- .NET / Visual Studio ----
 bin/
 obj/
+obj/*
 *.user
 *.suo
 *.userosscache
@@ -9,6 +10,7 @@ obj/
 .vscode/
 .idea/
 *.csproj.user
+Zapret2Launcher.csproj.user
 *.cache
 *.log
 
@@ -27,6 +29,7 @@ bld/
 
 # ---- Zapret2 runtime (скачивается «Обновить из GitHub», не коммитим) ----
 zapret2/
+zapret2/*
 **/zapret2/
 **/config/services.json
 
