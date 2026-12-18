@@ -49,3 +49,16 @@ $RECYCLE.BIN/
 *.bak
 *.swp
 *~
+
+
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.cache
+
+# Папка с данными пользователя
+Data/
+debug_*.json
+*.log
