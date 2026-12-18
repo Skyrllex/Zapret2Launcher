@@ -1,6 +1,0 @@
-﻿telegram.org
-t.me
-telegram.me
-tdesktop.com
-telegram-cdn.org
-web.telegram.org

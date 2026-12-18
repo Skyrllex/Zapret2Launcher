@@ -1,2 +1,0 @@
-C:\Users\loves\source\repos\Zapret2Launcher\Zapret2Launcher\bin\Release\publish\zapret2launcher_1.0\zapret2launcher.pdb
-C:\Users\loves\source\repos\Zapret2Launcher\Zapret2Launcher\bin\Release\publish\zapret2launcher_1.0\zapret2launcher.exe

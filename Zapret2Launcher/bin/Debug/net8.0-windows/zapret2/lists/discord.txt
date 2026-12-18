@@ -1,7 +1,0 @@
-﻿discord.com
-discord.gg
-discordapp.com
-discordapp.net
-discord.media
-gateway.discord.gg
-cdn.discordapp.com
